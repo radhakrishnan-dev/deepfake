@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-shield-halved"></i> AI Deepfake Detector</h1>
+            <p>Upload an image or video to analyze it using our multi-model forensic AI.</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                    <h2>Drag & Drop File Here</h2>
+                    <p>or</p>
+                    <button class="btn browse-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                    <input type="file" id="fileInput" hidden accept="image/*,video/*">
+                    <p class="file-info">Supports JPG, PNG, MP4, AVI, MOV (Max 100MB)</p>
+                </div>
+            </div>
+
+            <div class="loading-state hidden" id="loadingState">
+                <div class="loader"></div>
+                <h3 id="loadingText">Analyzing Content...</h3>
+                <p>Running CNN model and forensic algorithms.</p>
+            </div>
+
+            <div class="results-section hidden" id="resultsSection">
+                <div class="result-header">
+                    <h2>Analysis Results</h2>
+                    <button class="btn new-scan-btn" onclick="resetUI()"><i class="fa-solid fa-rotate-right"></i> New Scan</button>
+                </div>
+                
+                <div class="verdict-banner" id="verdictBanner">
+                    <div class="verdict-icon"><i id="verdictIcon" class="fa-solid fa-check-circle"></i></div>
+                    <div class="verdict-content">
+                        <h1 id="finalVerdict">REAL</h1>
+                        <p>Confidence: <span id="confidenceScore">95%</span></p>
+                    </div>
+                </div>
+
+                <div class="dashboard grid">
+                    <div class="card scores-card">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Model Breakdown</h3>
+                        <div class="score-row">
+                            <span>Deep Learning (CNN)</span>
+                            <div class="progress-bar"><div class="fill" id="cnnProgress"></div></div>
+                            <span id="cnnScoreTxt">0.12</span>
+                        </div>
+                        <div class="score-row">
+                            <span>Pixel Forensics</span>
+                            <div class="progress-bar"><div class="fill" id="forensicProgress"></div></div>
+                            <span id="forensicScoreTxt">0.15</span>
+                        </div>
+                        <div class="score-row final">
+                            <span>Ensemble Score</span>
+                            <div class="progress-bar"><div class="fill" id="ensembleProgress"></div></div>
+                            <span id="ensembleScoreTxt">0.13</span>
+                        </div>
+                        <div class="risk-level">
+                            Risk Level: <strong id="riskLevelTxt" class="low-risk">Low</strong>
+                        </div>
+                    </div>
+
+                    <div class="card visualization-card">
+                        <h3><i class="fa-solid fa-eye"></i> Grad-CAM Heatmap</h3>
+                        <div class="heatmap-container" id="heatmapContainer">
+                            <img id="heatmapImg" src="" alt="Grad-CAM Heatmap">
+                            <p class="heatmap-desc">Shows regions the AI focused on to make its decision.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="error-state hidden" id="errorState">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3 id="errorText">An error occurred</h3>
+                <button class="btn" onclick="resetUI()">Try Again</button>
+            </div>
+            
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Flask & Web
+Flask==3.0.0
+Werkzeug==3.0.0
+
+# AI/ML & Deep Learning
+tensorflow==2.15.0
+keras==2.15.0
+numpy==1.26.4
+scipy==1.11.4
+
+# Computer Vision & Forensics
+opencv-python-headless==4.9.0.80
+Pillow==10.2.0
+scikit-image==0.22.0
+
+# Video processing
+moviepy==1.0.3
+imageio==2.33.1
+
+# Explainable AI
+grad-cam==1.4.8
+
+# Utils
+pandas==2.2.0
+matplotlib==3.8.2
+python-dotenv==1.0.0
+gunicorn==21.2.0
